@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h2>{{ action }} Note</h2>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input class="form-control" name="title" value="{{ note.title if note else '' }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Content</label>
+          <textarea class="form-control" name="content" rows="6">{{ note.content if note else '' }}</textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">{{ action }}</button>
+        <a class="btn btn-secondary" href="{{ url_for('notes') }}">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}
